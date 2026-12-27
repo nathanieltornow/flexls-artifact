@@ -1,0 +1,19 @@
+# Environments and caches
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.DS_Store
+
+# Python build
+dist/
+build/
+
+# Regenerable data and results (see figures/ for committed outputs)
+data/lowered/
+data/dascot_qasm/
+results/
+
+# Reference PDF (linked from README)
+paper.pdf

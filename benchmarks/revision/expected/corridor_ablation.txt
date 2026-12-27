@@ -1,0 +1,20 @@
+corridor-only slowdown at matched qubits, at each base point
+  0-1.5 tiles/qubit: median 1.00x (n=1564, no corridor-only point fits: 2), median reshapes of the corridor-only point 394
+  1.5-3 tiles/qubit: median 1.76x (n=5370, no corridor-only point fits: 0), median reshapes of the corridor-only point 495
+  3-5 tiles/qubit: median 1.60x (n=7047, no corridor-only point fits: 0), median reshapes of the corridor-only point 405
+  5-1e+09 tiles/qubit: median 1.66x (n=14499, no corridor-only point fits: 0), median reshapes of the corridor-only point 415
+
+minimum chip, corridor-only / base, per circuit
+  median 1.00, max 1.09, circuits infeasible: 0
+Litinski  where base FlexLS no reshape: n= 23  lead base  6.84x  corridor-only  1.15x
+Litinski  where base FlexLS reshapes  : n=105  lead base  4.29x  corridor-only  1.66x
+TACO      where base FlexLS no reshape: n=  3  lead base  3.29x  corridor-only  0.93x
+TACO      where base FlexLS reshapes  : n=113  lead base  2.10x  corridor-only  1.50x
+O3LS      where base FlexLS no reshape: n= 52  lead base  9.95x  corridor-only  3.57x
+O3LS      where base FlexLS reshapes  : n= 91  lead base  6.43x  corridor-only  2.28x
+LSQCA     where base FlexLS no reshape: n=  1  lead base 12.07x  corridor-only  4.71x
+LSQCA     where base FlexLS reshapes  : n=123  lead base  6.19x  corridor-only  4.79x
+liblsqecc where base FlexLS no reshape: n=  4  lead base 14.28x  corridor-only  4.68x
+liblsqecc where base FlexLS reshapes  : n= 60  lead base  8.10x  corridor-only  4.84x
+PureMagic where base FlexLS no reshape: n= 31  lead base  0.86x  corridor-only  0.24x
+PureMagic where base FlexLS reshapes  : n= 41  lead base  0.82x  corridor-only  0.36x

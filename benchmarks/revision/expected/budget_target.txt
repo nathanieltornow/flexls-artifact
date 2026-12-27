@@ -1,0 +1,18 @@
+
+== P>=0.368: circuits with a feasible bound 35
+  1.5x: FlexLS runs 29, FlexLS-only 15, median speedup vs best feasible 7.23 (n=14)
+  2.0x: FlexLS runs 35, FlexLS-only 1, median speedup vs best feasible 2.27 (n=34)
+  3.0x: FlexLS runs 35, FlexLS-only 0, median speedup vs best feasible 1.23 (n=35)
+  5.0x: FlexLS runs 35, FlexLS-only 0, median speedup vs best feasible 0.86 (n=35)
+
+== P>=0.900: circuits with a feasible bound 28
+  1.5x: FlexLS runs 25, FlexLS-only 13, median speedup vs best feasible 6.07 (n=12)
+  2.0x: FlexLS runs 28, FlexLS-only 0, median speedup vs best feasible 2.09 (n=28)
+  3.0x: FlexLS runs 28, FlexLS-only 0, median speedup vs best feasible 1.01 (n=28)
+  5.0x: FlexLS runs 28, FlexLS-only 0, median speedup vs best feasible 0.89 (n=28)
+
+== P>=0.990: circuits with a feasible bound 11
+  1.5x: FlexLS runs 9, FlexLS-only 7, median speedup vs best feasible 7.62 (n=2)
+  2.0x: FlexLS runs 11, FlexLS-only 0, median speedup vs best feasible 2.76 (n=11)
+  3.0x: FlexLS runs 11, FlexLS-only 0, median speedup vs best feasible 0.52 (n=11)
+  5.0x: FlexLS runs 11, FlexLS-only 0, median speedup vs best feasible 0.53 (n=11)

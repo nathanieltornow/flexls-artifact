@@ -1,0 +1,9 @@
+# Local build state only. Upstream's ignore list additionally matched
+# `CMake*`, `*.cmake`, `Makefile`, `*-build*`, `tests_*` and `*.github`,
+# which excluded the vendored build system (including this tree's own
+# `CMakeLists.txt`) from the copy committed here — see external/README.md.
+build
+.idea
+*.vscode
+*.a
+.DS_Store

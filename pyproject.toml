@@ -1,0 +1,24 @@
+[project]
+name = "rushhour-benchmarks"
+version = "0"
+description = "Python harness for the rushhour surface-code compiler benchmarks"
+requires-python = ">=3.11"
+dependencies = []
+
+# Pinned environment for the benchmark harness (run with `uv run --group bench …`).
+# The frozen circuits (ftbench-ct), the rushhour compiler (cargo), and the external
+# baselines TopoLS / liblsqecc (non-PyPI, built separately) are NOT pip-managed.
+[dependency-groups]
+bench = [
+    "qiskit>=1.0,<3", # DASCOT frontend + baselines
+    "python-sat>=1.8", # DASCOT SAT solver (imports as `pysat`)
+    "rustworkx>=0.14", # DASCOT routing graphs
+    "numpy>=1.26",
+    "rich>=13",
+    "pandas>=2.0", # plot.py / analysis
+    "matplotlib>=3.8",
+    "nwqec>=0.1.2",
+]
+
+[tool.uv]
+package = false

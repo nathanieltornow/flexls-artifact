@@ -1,0 +1,6 @@
+liblsqecc fronts match paper 35/35  n= 64  total  8.35 = d 1.18 x L  6.73 x retries 0.95  | design L/floor 25.12  FlexLS L/floor 2.20
+LSQCA     fronts match paper 35/35  n=124  total  6.20 = d 1.15 x L  5.19 x retries 0.93  | design L/floor 26.48  FlexLS L/floor 2.79
+O3LS      fronts match paper 35/35  n=143  total  7.04 = d 1.00 x L  5.87 x retries 1.07  | design L/floor 11.17  FlexLS L/floor 1.69
+Litinski  fronts match paper 35/35  n=128  total  4.88 = d 1.00 x L  3.82 x retries 1.03  | design L/floor  6.66  FlexLS L/floor 1.84
+TACO      fronts match paper 35/35  n=116  total  2.12 = d 1.00 x L  1.95 x retries 1.06  | design L/floor  5.35  FlexLS L/floor 2.53
+PureMagic fronts match paper 35/35  n= 72  total  0.83 = d 1.00 x L  0.82 x retries 1.00  | design L/floor  1.40  FlexLS L/floor 1.62

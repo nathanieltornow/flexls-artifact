@@ -1,0 +1,10 @@
+frozen-compiled selectors without a reshape-free dynamic row: 0
+
+published: median removed 45.8%, max 97.8% (ising1d_n100)
+  survival per bin: ['0% of 777', '9% of 993', '61% of 975', '95% of 1929']
+  three largest removals: [('ising1d_n100', '98%'), ('qft_n80', '79%'), ('qpeexact_n96', '76%')]
+
+corrected: median removed 44.0%, max 79.3% (qft_n80)
+  survival per bin: ['0% of 777', '9% of 993', '63% of 975', '100% of 1929']
+  restored selectors per circuit: {'ising1d_n100': 107}
+  three largest removals: [('qft_n80', '79%'), ('qpeexact_n96', '76%'), ('ising2d_n100', '61%')]

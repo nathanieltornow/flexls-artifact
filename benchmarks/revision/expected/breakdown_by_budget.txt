@@ -1,0 +1,16 @@
+design           0-1.5x        1.5-2x          2-3x          3-5x      5-1e+09x
+liblsqecc        -        9.07 n= 11/11   8.64 n= 43/33   4.18 n= 10/10        -     
+LSQCA       6.19 n= 13/10   5.73 n= 55/33   6.76 n= 53/31   6.73 n=  3/ 3        -     
+O3LS             -             -        7.71 n= 58/33   7.04 n= 77/34   1.04 n=  8/ 6
+Litinski         -        9.40 n= 11/11   5.92 n= 76/35   2.86 n= 41/35        -     
+TACO        3.81 n=  2/ 2   1.90 n= 41/25   2.10 n= 56/33   3.27 n= 16/12   3.29 n=  1/ 1
+PureMagic        -             -        0.92 n= 15/15   0.82 n= 45/35   0.74 n= 12/11
+
+median smallest chip / physical minimum, per circuit
+liblsqecc  2.09  (min 1.69, n=35)
+LSQCA      1.61  (min 1.24, n=35)
+O3LS       2.52  (min 2.03, n=35)
+Litinski   2.14  (min 1.71, n=35)
+TACO       1.79  (min 1.41, n=35)
+PureMagic  3.15  (min 2.31, n=35)
+FlexLS     1.32  (min 1.10, n=35)

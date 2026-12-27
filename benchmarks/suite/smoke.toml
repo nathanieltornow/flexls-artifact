@@ -1,0 +1,85 @@
+# smoke.toml  (1 circuit)
+# The paper's manifest header (noise model, distance range, chip ladder) over
+# a single 16-qubit adder that every baseline routes within its budget, so
+# every data target runs end to end in minutes.
+# Not a result: use paper.toml for the paper's numbers.
+
+circuit_root = "benchmarks/suite/circuits"
+
+d_min = 3
+d_max = 21
+
+[noise]
+p_phys      = 1e-3
+p_mag       = 1e-6
+p_y         = 0.0
+p_th        = 0.01
+c_cyc       = 0.03
+t_cyc_s     = 1e-6
+t_react_s   = 10e-6
+p_move      = 0.0
+kappa_merge = 1.0
+
+[[chip]]
+name   = "chip_n48"
+width  = 48
+height = 48
+
+[[chip]]
+name   = "chip_n64"
+width  = 64
+height = 64
+
+[[chip]]
+name   = "chip_n96"
+width  = 96
+height = 96
+
+[[chip]]
+name   = "chip_n128"
+width  = 128
+height = 128
+
+[[chip]]
+name   = "chip_n192"
+width  = 192
+height = 192
+
+[[chip]]
+name   = "chip_n256"
+width  = 256
+height = 256
+
+[[chip]]
+name   = "chip_n384"
+width  = 384
+height = 384
+
+[[chip]]
+name   = "chip_n512"
+width  = 512
+height = 512
+
+[[chip]]
+name   = "chip_n768"
+width  = 768
+height = 768
+
+[[chip]]
+name   = "chip_n1024"
+width  = 1024
+height = 1024
+
+[[chip]]
+name   = "chip_n1536"
+width  = 1536
+height = 1536
+
+[[chip]]
+name   = "chip_n2048"
+width  = 2048
+height = 2048
+
+[[circuit]]
+name = "cdkm_n16"
+path = "mqt_cdkm_ripple_carry_adder_n16_s0.qasm"

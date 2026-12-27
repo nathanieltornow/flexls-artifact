@@ -1,0 +1,132 @@
+# claims.toml  (13 circuits)
+# The paper's manifest (paper.toml) restricted to the smallest circuit of each
+# of its 13 benchmark families. `./reproduce.sh claims` recompiles these with
+# the same layouts and code distances as the paper's sweep.
+
+circuit_root = "benchmarks/suite/circuits"
+
+d_min = 3
+d_max = 21
+
+[noise]
+p_phys      = 1e-3
+p_mag       = 1e-6
+p_y         = 0.0
+p_th        = 0.01
+c_cyc       = 0.03
+t_cyc_s     = 1e-6
+t_react_s   = 10e-6
+p_move      = 0.0
+kappa_merge = 1.0
+
+[[chip]]
+name   = "chip_n48"
+width  = 48
+height = 48
+
+[[chip]]
+name   = "chip_n64"
+width  = 64
+height = 64
+
+[[chip]]
+name   = "chip_n96"
+width  = 96
+height = 96
+
+[[chip]]
+name   = "chip_n128"
+width  = 128
+height = 128
+
+[[chip]]
+name   = "chip_n192"
+width  = 192
+height = 192
+
+[[chip]]
+name   = "chip_n256"
+width  = 256
+height = 256
+
+[[chip]]
+name   = "chip_n384"
+width  = 384
+height = 384
+
+[[chip]]
+name   = "chip_n512"
+width  = 512
+height = 512
+
+[[chip]]
+name   = "chip_n768"
+width  = 768
+height = 768
+
+[[chip]]
+name   = "chip_n1024"
+width  = 1024
+height = 1024
+
+[[chip]]
+name   = "chip_n1536"
+width  = 1536
+height = 1536
+
+[[chip]]
+name   = "chip_n2048"
+width  = 2048
+height = 2048
+
+[[circuit]]
+name = "cdkm_n16"
+path = "mqt_cdkm_ripple_carry_adder_n16_s0.qasm"
+
+[[circuit]]
+name = "draper_n24"
+path = "mqt_draper_qft_adder_n24_s0.qasm"
+
+[[circuit]]
+name = "modadd_n32"
+path = "mqt_modular_adder_n32_s0.qasm"
+
+[[circuit]]
+name = "rgmult_n16"
+path = "mqt_rg_qft_multiplier_n16_s0.qasm"
+
+[[circuit]]
+name = "ising1d_n36"
+path = "ftcb_ising_1d_5t_n36_s0.qasm"
+
+[[circuit]]
+name = "ising2d_n64"
+path = "ftcb_ising_2d_5t_n64_s0.qasm"
+
+[[circuit]]
+name = "heis1d_n36"
+path = "ftcb_heisenberg_1d_5t_n36_s0.qasm"
+
+[[circuit]]
+name = "hubbard1d_n18"
+path = "ftcb_fermi_hubbard_1d_5t_n18_s0.qasm"
+
+[[circuit]]
+name = "qft_n24"
+path = "mqt_qft_n24_s0.qasm"
+
+[[circuit]]
+name = "qpeexact_n32"
+path = "mqt_qpeexact_n32_s0.qasm"
+
+[[circuit]]
+name = "hhl_n12"
+path = "ftcb_hhl_n12_s0.qasm"
+
+[[circuit]]
+name = "qaoa_n24"
+path = "mqt_qaoa_n24_s0.qasm"
+
+[[circuit]]
+name = "vqe_real_amp_n32"
+path = "mqt_vqe_real_amp_n32_s0.qasm"

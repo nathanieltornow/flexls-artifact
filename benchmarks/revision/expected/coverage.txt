@@ -1,0 +1,24 @@
+
+tr=10us p=0.001 pm=0: FlexLS suite cover 1.81 (median 1.32); best baseline LSQCA cover 2.07 (median 1.61)
+   FlexLS binding cdkm_n64: FlexLS 1.57  LSQCA 1.75  q=64 M=248
+   FlexLS binding modadd_n64: FlexLS 1.57  LSQCA 1.75  q=64 M=248
+   FlexLS binding cdkm_n16: FlexLS 1.81  LSQCA 1.81  q=16 M=56
+   per-circuit median FlexLS/best-baseline min chip: 0.84  circuits where FlexLS is smaller: 30
+
+tr=10us p=0.0005 pm=0: FlexLS suite cover 2.26 (median 1.40); best baseline LSQCA cover 2.11 (median 1.45)
+   FlexLS binding modadd_n64: FlexLS 1.79  LSQCA 1.59  q=64 M=248
+   FlexLS binding cdkm_n32: FlexLS 2.26  LSQCA 2.11  q=32 M=120
+   FlexLS binding modadd_n32: FlexLS 2.26  LSQCA 2.11  q=32 M=120
+   per-circuit median FlexLS/best-baseline min chip: 0.97  circuits where FlexLS is smaller: 18
+
+tr=1us p=0.0005 pm=0: FlexLS suite cover 2.26 (median 1.40); best baseline LSQCA cover 2.11 (median 1.45)
+   FlexLS binding modadd_n64: FlexLS 1.79  LSQCA 1.59  q=64 M=248
+   FlexLS binding modadd_n32: FlexLS 2.03  LSQCA 2.11  q=32 M=120
+   FlexLS binding cdkm_n32: FlexLS 2.26  LSQCA 1.57  q=32 M=120
+   per-circuit median FlexLS/best-baseline min chip: 0.93  circuits where FlexLS is smaller: 22
+
+tr=10us p=0.001 pm=0.002: FlexLS suite cover 2.35 (median 1.45); best baseline LSQCA cover 2.07 (median 1.61)
+   FlexLS binding modadd_n32: FlexLS 1.97  LSQCA 1.84  q=32 M=120
+   FlexLS binding modadd_n80: FlexLS 2.31  LSQCA 2.04  q=80 M=312
+   FlexLS binding modadd_n64: FlexLS 2.35  LSQCA 1.75  q=64 M=248
+   per-circuit median FlexLS/best-baseline min chip: 1.0  circuits where FlexLS is smaller: 18

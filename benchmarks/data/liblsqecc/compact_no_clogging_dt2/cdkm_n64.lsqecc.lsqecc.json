@@ -1,0 +1,1 @@
+{"architecture": "compact_no_clogging", "n_qubits": 64, "stats": "LS Instructions read  4675\nSlices 2110\nMade patch computation. Took 0.0220347s.\nTotal volume: 403620\nDistillation volume: 2628 (0.651107%)\nUnused routing volume: 127767 (31.6553%)\nDead volume: 0 (0%)\nOther active volume: 273225 (67.6936%)\n", "materialized": false}

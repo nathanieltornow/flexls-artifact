@@ -1,0 +1,47 @@
+--- a/src/cultivation.rs
++++ b/src/cultivation.rs
+@@ -48,6 +48,11 @@
+         self.cultivation_time_pool.clear();
+         self.cultivation_time_pool.reserve(n);
++        let fixed: Option<i32> = std::env::var("PM_FIXED_CULT").ok().and_then(|v| v.parse().ok());
+         for _ in 0..n {
+-            self.cultivation_time_pool.push(self.rng_exp.sample().round() as i32);
++            let t = match fixed {
++                Some(f) => f,
++                None => self.rng_exp.sample().round() as i32,
++            };
++            self.cultivation_time_pool.push(t);
+         }
+         self.pool_index = 0;
+--- a/src/scheduler.rs
++++ b/src/scheduler.rs
+@@ -70,4 +70,8 @@
+         let magic_unused_frac =
+             self.tot_magic_unused as f64 / (self.magic_qubits * n_lcycles) as f64;
++        println!(
++            "Occupancy totals: data {} bus {} magic {}",
++            self.tot_data_used, self.tot_bus_used, self.tot_magic_used
++        );
+         println!("Qubit fractions used:");
+         println!("  data:        {:.3}", data_frac);
+@@ -1295,4 +1299,20 @@
+ 
+     fn print_sched_stats(&mut self, n_lcycles: usize) {
++        // Per-lcycle product occurrences: "PSCHED <lcycle> <id> <gate> <q,q,...>".
++        // Multi-lcycle products (CX: 2, S/SX: 3) appear once per occupied lcycle;
++        // dynamically emitted correction S products have id >= the loaded count.
++        for (lcycle_i, ids) in &self.lcycle_scheduled {
++            for &pp_id in ids {
++                let pp = self.input.circuit.product(pp_id);
++                let mut qs = String::new();
++                for (k, op) in pp.operators.iter().enumerate() {
++                    if k > 0 {
++                        qs.push(',');
++                    }
++                    qs.push_str(&op.qubit.to_string());
++                }
++                println!("PSCHED {} {} {} {}", lcycle_i, pp_id, pp.gate_type, qs);
++            }
++        }
+         self.stats.summarize(n_lcycles);
+         let tot_t = self.count_t_products();

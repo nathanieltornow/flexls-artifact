@@ -1,0 +1,79 @@
+name: New Release
+on:
+  release:
+    types: [published]
+
+jobs:
+  npm-build:
+    name: Create emscripten build
+    runs-on: ubuntu-22.04
+    env:
+      EM_VERSION: 3.1.24
+      EM_CACHE_FOLDER: 'emsdk-cache'
+
+    steps:
+      - uses: actions/checkout@v3
+        with:
+          submodules: recursive
+    
+      - name: Setup system libraries cache
+        uses: actions/cache@v4
+        with:
+          path: ${{env.EM_CACHE_FOLDER}}
+          key: ${{env.EM_VERSION}}-${{ runner.os }}
+
+      - name: Setup emsdk
+        uses: pyodide/setup-emsdk@v15
+        with:
+          version: ${{env.EM_VERSION}}
+          actions-cache-folder: ${{env.EM_CACHE_FOLDER}}
+          
+      - name: Create emscripten build
+        run: |
+          mkdir build
+          emcmake cmake -Bbuild -H. -DCMAKE_BUILD_TYPE=MinSizeRel
+          make -Cbuild
+      
+      - name: Copy LICENSE
+        run: |
+          cp LICENSE npm/
+
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: npm-build-artifact
+          retention-days: 7
+          include-hidden-files: true
+          path: |
+            npm/
+
+  npm-publish:
+    name: Publish npm package
+    runs-on: ubuntu-22.04
+    needs: [npm-build]
+    if: |
+      github.repository_owner == 'latticesurgery-com' && 
+      github.repository == 'latticesurgery-com/liblsqecc'
+
+    steps:
+      - name: Setup Node JS
+        uses: actions/setup-node@v3
+        with:
+          node-version: '16'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Download Build Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: npm-build-artifact
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: tsc
+        run: npm run build
+
+      - name: Publish package
+        run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

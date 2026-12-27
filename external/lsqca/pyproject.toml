@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lsqca"
+version = "0.1.0"
+description = "Load/Store Quantum Computer Architecture: a code-beat-accurate floorplan simulator for surface-code FTQC"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.6", "numpy>=1.23"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+lsqca = "lsqca.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

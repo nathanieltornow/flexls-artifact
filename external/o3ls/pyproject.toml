@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "o3ls"
+version = "0.1.0"
+description = "Lattice-surgery compiler with automatic layout search and loose scheduling"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.23"]
+
+[project.optional-dependencies]
+# real QASMBench/MQT benchmarks lowered to Clifford+T with GridSynth
+real = ["qiskit>=1.0", "pygridsynth", "mqt.bench"]
+# circuit-level logical-error-rate calibration
+stim = ["stim", "pymatching"]
+plot = ["matplotlib>=3.6"]
+dev = ["pytest>=7", "networkx>=3"]
+
+[tool.setuptools.packages.find]
+include = ["o3ls*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

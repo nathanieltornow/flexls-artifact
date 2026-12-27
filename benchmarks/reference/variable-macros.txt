@@ -1,0 +1,29 @@
+# Macros in numbers.tex whose value is not a deterministic function of the
+# committed code and circuits: name, class, reason. `reproduce.sh check`
+# accepts a regenerated data set when every macro that moved carries an
+# allowed class; any other movement is a reproduction failure. Everything
+# else in numbers.tex regenerates byte for byte (RushHour and every baseline
+# but DASCOT).
+#
+# Wall-clock measurements of the run itself.
+numCompileMedianSeconds        wall-clock  compile time, median
+numCompileNinetyNinthSeconds   wall-clock  compile time, 99th percentile
+numSweepCpuMinutes             wall-clock  CPU minutes of the sweep
+#
+# Derived from DASCOT's routing. DASCOT is an anytime search cut off by a
+# wall-clock alarm (half the budget for mapping, the rest for routing), so
+# the result depends on how far the search got when the alarm fired, not
+# on its seeded RNGs: three seed-0 runs of qft_n24 gave 2664, 2737 and 2741
+# routing steps, and fixing PYTHONHASHSEED changed nothing. How many
+# circuits finish within the one-hour budget depends on the machine's load.
+# A rerun moves these by roughly 5-15%; measured on one full regeneration,
+# every shift was in RushHour's favor or neutral.
+numDascotCoverage              dascot      circuits DASCOT routes within budget (16 shipped, 21 on an idle node)
+numMinChipDascot               dascot      DASCOT's minimum chip over RushHour's
+numMinChipHi                   dascot      the largest minimum-chip ratio, which is DASCOT's
+numMatchedDascot               dascot      DASCOT's T_success at matched qubits over RushHour's
+numQubitsMatchedDascot         dascot      DASCOT's qubits at matched T_success over RushHour's
+numQubitsMatchedHi             dascot      the largest matched-qubits ratio, which is DASCOT's
+numQubitSecondsDascot          dascot      DASCOT's qubit-seconds over RushHour's
+numLogicalVolumeDascot         dascot      DASCOT's logical volume over RushHour's
+numSensitivityWalkingShift     dascot      largest shift across the sensitivity table, set by a DASCOT cell

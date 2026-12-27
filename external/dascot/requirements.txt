@@ -1,0 +1,6 @@
+# Runtime dependencies of the vendored DASCOT solver.
+numpy
+python-sat
+qiskit>=1.0
+rich
+rustworkx
