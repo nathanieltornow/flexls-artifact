@@ -16,8 +16,7 @@ numSweepCpuMinutes             wall-clock  CPU minutes of the sweep
 # on its seeded RNGs: three seed-0 runs of qft_n24 gave 2664, 2737 and 2741
 # routing steps, and fixing PYTHONHASHSEED changed nothing. How many
 # circuits finish within the one-hour budget depends on the machine's load.
-# A rerun moves these by roughly 5-15%; measured on one full regeneration,
-# every shift was in RushHour's favor or neutral.
+# A rerun moves these by up to about 15%, in either direction.
 numDascotCoverage              dascot      circuits DASCOT routes within budget (16 shipped, 21 on an idle node)
 numMinChipDascot               dascot      DASCOT's minimum chip over RushHour's
 numMinChipHi                   dascot      the largest minimum-chip ratio, which is DASCOT's
