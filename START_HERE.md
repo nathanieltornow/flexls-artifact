@@ -136,4 +136,4 @@ RushHour is under the Apache License 2.0 (`LICENSE`). The bundled software keeps
 | `external/topols` | TopoLS | Apache 2.0 |
 | `external/lsqca`, `external/o3ls`, `external/puremagic` | our reimplementations | MIT |
 
-PureMagic's released code has no license, so it is not included. The recorded PureMagic results are included, and no command in this guide needs its code. `benchmarks/puremagic-replay/fetch_puremagic.sh` downloads it for a repetition of its simulations.
+PureMagic's released code has no license, so it is not included. The recorded PureMagic results are included, and no command in this guide needs its code. `benchmarks/puremagic-replay/fetch_puremagic.sh` downloads it from our fork for a repetition of its simulations.

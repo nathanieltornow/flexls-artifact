@@ -2,7 +2,8 @@
 
 Produces the paper's PureMagic rows (`benchmarks/data/puremagic.csv`, one
 arm per scheduling window and cultivation occupancy) from the released artifact
-(github.com/BQSKit/PureMagic at commit a536c25), replayed under
+(github.com/BQSKit/PureMagic at commit a536c25, forked as
+github.com/nathanieltornow/PureMagic-flexls), replayed under
 RushHour's own reaction-exact critical-path semantics so both systems pay
 reaction time by the same rule. `semantics.md` states the rule with
 `src/ler.rs` line references; `RESULTS.md` records the replay's outcome
@@ -13,12 +14,12 @@ and sanity checks.
 1. `tar xf transpiled-programs.tar.zst` (here) — the artifact
    transpiler's outputs for all 35 circuits at omega in {1, 2, inf},
    the exact programs the paper's numbers replay.
-2. `./fetch_puremagic.sh` (here) — downloads the artifact into
-   `external/puremagic-artifact/`, applies `puremagic.patch`, and builds it.
-   Its repository specifies no license, so this package does not contain its
-   code. The patch prints the schedule and the occupied tiles, and lets
-   `PM_FIXED_CULT` set a fixed cultivation time in place of a sampled one.
-   It leaves the scheduling rules unchanged.
+2. `./fetch_puremagic.sh` (here) — downloads our fork of the artifact
+   into `external/puremagic-artifact/` and builds it. The original repository
+   specifies no license, so this package does not contain its code. The fork
+   adds the changes in `puremagic.patch`, which print the schedule and the
+   occupied tiles, and let `PM_FIXED_CULT` set a fixed cultivation time in
+   place of a sampled one. They leave the scheduling rules unchanged.
 3. `python drive_replay.py` — runs the artifact over the pricing grid
    (35 circuits x 3 omega x 6 cultivation classes x 3 seeds) and replays
    each schedule with the reaction lag on T-product edges; writes
