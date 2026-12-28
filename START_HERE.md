@@ -25,7 +25,7 @@ docker run -it --rm flexls-artifact
 
 The second command opens a shell in which all commands below work.
 
-Without Nix or Docker, provide Rust, Cargo, Python 3.11, uv, CMake, Make, and a C++ compiler. The lockfiles still select the Rust and Python libraries. The historical timings in `ARTIFACT.md` describe the paper's Linux server.
+Without Nix or Docker, provide Rust, Cargo, Python 3.11, uv, CMake, Make, and a C++ compiler. The lockfiles still select the Rust and Python libraries.
 
 The PureMagic Python test suite requires Python 3.12, which the Nix shell and the Docker image include. Without them, uv downloads it if it is missing.
 
@@ -51,7 +51,7 @@ make verify
 
 These commands use the supplied result files in `benchmarks/data`. The first command writes figures, tables, and numerical macros to `reproduced/figures`. The second command compares generated tables and numerical macros with `benchmarks/reference`.
 
-`ARTIFACT.md` maps each paper figure and claim to its generator. Figure fonts depend on the fonts available on your machine. The numerical comparison checks the tables and macros.
+`ARTIFACT.md` maps each figure, table, and claim of the paper to its file. Figure fonts depend on the fonts available on your machine. The numerical comparison checks the tables and macros.
 
 ## Reproduce the revision experiments
 
